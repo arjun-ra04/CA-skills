@@ -36,7 +36,7 @@ Restart the agent afterwards. If your agent has no skills directory, tell it to 
 IA applications usually arrive through a Google Form into a Google Sheet. Give the agent access to that sheet (through a Google Sheets connector, or download it as CSV), then ask in ordinary language, for example:
 
 - "Score the IA applicants in our Google Form responses sheet: <link>."
-- "Recommend IA funding offers from that sheet. The budget is 1,000 EUR."
+- "Recommend IA funding offers from that sheet. The budget is 1,000 USD."
 - "Analyse the feedback on https://yourtab.example/slug."
 
 For feedback, set the token in your terminal **before** starting the agent, and do not paste it into the chat. It is on your Tabbycat account's change-password page.
