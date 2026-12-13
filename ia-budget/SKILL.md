@@ -9,14 +9,14 @@ The output is a **recommendation** for the CA team and convener. Never send an o
 
 ## Inputs
 
-1. The IA sheet: each applicant's minimum required and optimal funding, and rounds available.
+1. The IA sheet, usually the Google Form responses: each applicant's minimum required and optimal funding, and rounds available. Funding is normally a total for the tournament, not a per-round rate. Read it through a Google Sheets connector or a CSV download; do not ask anyone to make it public.
 2. The CA team's rating of each judge. If it is missing for anyone, ask; do not substitute the CV score.
 3. Auto CV score (from `auto-cv-ia-scoring`; default to C).
 4. The IA budget set by the convener, and the number of rounds.
 
 Build `ias.csv`: `name, min_funding, optimal_funding, rounds_available, ca_rating, cv_score, status`.
 
-**Clean the asks first, and list every change for the CA team:** convert to one currency and state the rate and date; turn per-round asks into totals; treat registration-only asks as 0 if registration is budgeted separately; resolve ranges and prose ("flights from X") by asking, not guessing.
+**Clean the asks first, and list every change for the CA team:** convert to one currency and state the rate and date; if someone has given a per-round figure, confirm the total with the CA team; treat registration-only asks as 0 if registration is budgeted separately; resolve ranges and prose ("flights from X") by asking, not guessing.
 
 ## Ask before running
 

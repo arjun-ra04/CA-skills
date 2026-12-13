@@ -4,7 +4,7 @@ Skills that let an AI agent do the repetitive, deterministic parts of a debate C
 
 | Skill | What it does | You provide |
 |---|---|---|
-| [`auto-cv-ia-scoring`](auto-cv-ia-scoring/SKILL.md) | Speaking, judging and combined CV scores for IA applicants | Applicant names and the tournaments they listed |
+| [`auto-cv-ia-scoring`](auto-cv-ia-scoring/SKILL.md) | Speaking, judging and combined CV scores for IA applicants | The application responses sheet (names and listed tournaments) |
 | [`ia-budget`](ia-budget/SKILL.md) | Recommended funding offers | Funding asks, round availability, your ratings, CV scores, the budget |
 | [`adj-feedback`](adj-feedback/SKILL.md) | Feedback sorted by source, adjusted for harsh and generous sources, outliers flagged | A tab and a CA account's API token |
 
@@ -33,10 +33,10 @@ Restart the agent afterwards. If your agent has no skills directory, tell it to 
 
 ## Use
 
-Ask in ordinary language, for example:
+IA applications usually arrive through a Google Form into a Google Sheet. Give the agent access to that sheet (through a Google Sheets connector, or download it as CSV), then ask in ordinary language, for example:
 
-- "Score the IA applicants in `applications.csv`."
-- "We have 12,000 EUR for IAs across 9 rounds. Recommend offers from this sheet."
+- "Score the IA applicants in our Google Form responses sheet: <link>."
+- "Recommend IA funding offers from that sheet. The budget is 12,000 EUR."
 - "Analyse the feedback on https://yourtab.example/slug."
 
 For feedback, set the token in your terminal **before** starting the agent, and do not paste it into the chat. It is on your Tabbycat account's change-password page.

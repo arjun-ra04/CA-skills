@@ -11,7 +11,7 @@ Method and tournament classes are Andrew Chen's ("Auto Debating CVs: How It Work
 
 ## Steps
 
-1. **Build `applicants.csv`** (`name, variants, tabs`) from the application form or sheet. `tabs` holds the tournaments the applicant listed. Add spellings you can see in their form (full legal name, initials, family-name-first).
+1. **Build `applicants.csv`** (`name, variants, tabs`) from the application responses (usually a Google Form feeding a Google Sheet; read it through a connector or a CSV download). `tabs` holds the tournaments the applicant listed. Add spellings you can see in their form (full legal name, initials, family-name-first).
 2. **Run** from a working folder outside this skill: `python3 <skill>/scripts/score.py applicants.csv --out results`. By default this reads **only the tabs each applicant listed**, so `tabs` must be filled in and the score covers only those.
    - Add `--full` to search every tab on the list, which finds results they left off. It takes several minutes or more on the first run, so use it only when the CA team asks, and tell them first. Say which mode a score came from and never compare scores across the two modes.
 3. **Check identity before reporting.** For each applicant look at `names_matched` and `listed_but_not_found`:
