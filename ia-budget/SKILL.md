@@ -14,9 +14,14 @@ The output is a **recommendation** for the CA team and convener. Never send an o
 3. Auto CV score (from `auto-cv-ia-scoring`; default to C).
 4. The IA budget set by the convener, and the number of rounds.
 
-Build `ias.csv`: `name, min_funding, optimal_funding, rounds_available, ca_rating, cv_score, status`.
+Build `ias.csv`: `name, min_funding, optimal_funding, rounds_available, ca_rating, cv_score, status, currency, basis`. Enter each ask **as the applicant gave it** and let the script do the arithmetic. `basis` is `total` or `per_round`.
 
-**Clean the asks first, and list every change for the CA team:** convert to one currency and state the rate and date; if someone has given a per-round figure, confirm the total with the CA team; treat registration-only asks as 0 if registration is budgeted separately; resolve ranges and prose ("flights from X") by asking, not guessing.
+**Read the asks first, and list every interpretation for the CA team:**
+
+- **Currency:** pass the budget's currency as `--currency` and one `--rate CODE=N` for each other currency. Ask the CA team or convener for the rates; if they want you to look them up, use a published source and state it and the date.
+- **Per-round asks:** mark them `per_round` and ask how many rounds are paid (for example, only the preliminary rounds) for `--per-round-count`. Do not assume it.
+- Treat registration-only asks as 0 if registration is budgeted separately.
+- Resolve ranges, a missing currency and prose ("flights from X") by asking, not guessing.
 
 ## Ask before running
 
@@ -27,7 +32,9 @@ Build `ias.csv`: `name, min_funding, optimal_funding, rounds_available, ca_ratin
 
 ## Run
 
-`python3 <skill>/scripts/allocate.py ias.csv --budget N --rounds R --out offers.csv`
+`python3 <skill>/scripts/allocate.py ias.csv --budget N --rounds R --currency USD --rate EUR=1.08 --per-round-count 5 --out offers.csv`
+
+Omit `--rate` and `--per-round-count` if no ask needs them. `offers.csv` shows each original ask next to the converted total.
 
 - Priority = (weighted rating and CV score) × share of rounds available.
 - `ranked` (default): fund down the priority list at each minimum ask, skipping asks that no longer fit, then top up toward optimal in the same order.

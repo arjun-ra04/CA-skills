@@ -1,5 +1,5 @@
 """Offline tests with invented people. Run: python3 -m unittest discover -s tests"""
-import os, sys, unittest
+import os, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for d in ("ia-budget", "adj-feedback", "auto-cv-ia-scoring"):
@@ -38,6 +38,29 @@ class Budget(unittest.TestCase):
         offers, left = self.run_it(people, 1000, reserve=0.1)
         self.assertEqual(offers, {"Must": 300, "Ok": 600})
         self.assertEqual(left, 0)
+
+
+class BudgetAsks(unittest.TestCase):
+    def load(self, rows, **kw):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
+            f.write("name,min_funding,optimal_funding,rounds_available,ca_rating,cv_score,currency,basis\n" + rows)
+        self.addCleanup(os.remove, f.name)
+        return allocate.load(f.name, **kw)
+
+    def test_converts_currency_and_per_round_asks(self):
+        rates = allocate.parse_rates(["EUR=1.1"], "usd")
+        a, b, c = self.load("A,100,200,9,7,6,EUR,\nB,20,30,9,7,6,eur,per round\nC,50,50,9,7,6,,total\n",
+                            rates=rates, currency="USD", per_round_count=5)
+        self.assertEqual((a["min"], a["opt"]), (110, 220))  # not 111 from float noise
+        self.assertEqual((b["min"], b["opt"]), (110, 165))
+        self.assertEqual((c["min"], c["currency"], c["rate"]), (50, "USD", 1.0))
+
+    def test_never_guesses_a_rate_or_round_count(self):
+        for rows, kw in (("A,1,1,9,7,6,GBP,\n", {"currency": "USD", "rates": {"USD": 1.0}}),
+                         ("A,1,1,9,7,6,EUR,\n", {}),
+                         ("A,1,1,9,7,6,,per_round\n", {})):
+            with self.assertRaises(SystemExit):
+                self.load(rows, **kw)
 
 
 class Feedback(unittest.TestCase):
